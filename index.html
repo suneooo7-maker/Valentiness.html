@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Valentine’s Day, Gowri</title>
+
+  <!-- Premium Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0e0e11;
+      --text-main: #f5f5f7;
+      --text-soft: #b8b8c2;
+      --accent: #e6c6a8;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      overflow: hidden;
+    }
+
+    /* Cinematic Letterbox */
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      left: 0;
+      width: 100%;
+      height: 8vh;
+      background: #000;
+      z-index: 10;
+    }
+
+    body::before { top: 0; }
+    body::after { bottom: 0; }
+
+    /* Grain Texture */
+    .grain {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+      opacity: 0.05;
+      z-index: 5;
+    }
+
+    .slides {
+      height: 100vh;
+      width: 100vw;
+      display: flex;
+      transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slide {
+      min-width: 100vw;
+      height: 100vh;
+      padding: 12vh 10vw;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .content {
+      max-width: 800px;
+      animation: fadeUp 1.6s ease forwards;
+      opacity: 0;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.02em;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 400;
+      margin-bottom: 1rem;
+    }
+
+    p {
+      font-size: 1.05rem;
+      font-weight: 300;
+      line-height: 1.9;
+      color: var(--text-soft);
+      margin-top: 1rem;
+    }
+
+    .accent {
+      color: var(--accent);
+      font-style: italic;
+    }
+
+    .signature {
+      margin-top: 3rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--text-main);
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Subtle Hint */
+    .hint {
+      position: fixed;
+      bottom: 10vh;
+      width: 100%;
+      text-align: center;
+      font-size: 0.75rem;
+      color: #777;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      z-index: 20;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="grain"></div>
+
+  <div class="slides" id="slides">
+
+    <!-- Slide 1: Opening Credits -->
+    <section class="slide">
+      <div class="content">
+        <p class="accent">A Valentine’s Note</p>
+        <h1>For Someone Truly Special</h1>
+        <p>by Suneesh</p>
+      </div>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide">
+      <div class="content">
+        <h2>Happy Valentine’s Day, <span class="accent">Gowri</span></h2>
+        <p>
+          This isn’t just a wish.<br>
+          It’s a quiet pause in time,<br>
+          made just to remind you how deeply you matter.
+        </p>
+      </div>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide">
+      <div class="content">
+        <p>
+          In a world that moves too fast,<br>
+          you are the calm I didn’t know I was looking for.<br><br>
+          The kind of presence that doesn’t demand attention,<br>
+          but gently earns it.
+        </p>
+      </div>
+    </section>
+
+    <!-- Slide 4: Pause -->
+    <section class="slide">
+      <div class="content">
+        <p class="accent">— take a moment —</p>
+      </div>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="slide">
+      <div class="content">
+        <p>
+          If love is found in the smallest details,<br>
+          then this is mine for you.<br><br>
+          Thoughtful. Intentional. Honest.
+        </p>
+      </div>
+    </section>
+
+    <!-- Slide 6: Ending -->
+    <section class="slide">
+      <div class="content">
+        <p>
+          No grand promises.<br>
+          Just sincerity.<br>
+          Just us.
+        </p>
+        <div class="signature">
+          — Suneesh
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="hint">scroll • breathe • feel</div>
+
+  <script>
+    let currentSlide = 0;
+    const slides = document.getElementById("slides");
+    const totalSlides = document.querySelectorAll(".slide").length;
+
+    window.addEventListener("wheel", (e) => {
+      if (e.deltaY > 0 && currentSlide < totalSlides - 1) {
+        currentSlide++;
+      } else if (e.deltaY < 0 && currentSlide > 0) {
+        currentSlide--;
+      }
+      slides.style.transform = `translateX(-${currentSlide * 100}vw)`;
+    });
+  </script>
+</body>
+</html>
