@@ -214,19 +214,47 @@
 
   <div class="hint">scroll • breathe • feel</div>
 
-  <script>
-    let currentSlide = 0;
-    const slides = document.getElementById("slides");
-    const totalSlides = document.querySelectorAll(".slide").length;
+  <script> 
+  let currentSlide = 0;
+  const slides = document.getElementById("slides");
+  const totalSlides = document.querySelectorAll(".slide").length;
+  let isAnimating = false;
 
-    window.addEventListener("wheel", (e) => {
-      if (e.deltaY > 0 && currentSlide < totalSlides - 1) {
-        currentSlide++;
-      } else if (e.deltaY < 0 && currentSlide > 0) {
-        currentSlide--;
-      }
-      slides.style.transform = `translateX(-${currentSlide * 100}vw)`;
-    });
+  function goToSlide(index) {
+    if (index < 0 || index >= totalSlides || isAnimating) return;
+    isAnimating = true;
+    currentSlide = index;
+    slides.style.transform = `translateX(-${currentSlide * 100}vw)`;
+    setTimeout(() => isAnimating = false, 1200);
+  }
+
+  // Mouse wheel (desktop)
+  window.addEventListener("wheel", (e) => {
+    if (e.deltaY > 30) goToSlide(currentSlide + 1);
+    if (e.deltaY < -30) goToSlide(currentSlide - 1);
+  });
+
+  // Keyboard arrows
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+      goToSlide(currentSlide + 1);
+    }
+    if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+      goToSlide(currentSlide - 1);
+    }
+  });
+
+  // Touch support (mobile)
+  let startX = 0;
+  window.addEventListener("touchstart", (e) => {
+    startX = e.touches[0].clientX;
+  });
+
+  window.addEventListener("touchend", (e) => {
+    let endX = e.changedTouches[0].clientX;
+    if (startX - endX > 50) goToSlide(currentSlide + 1);
+    if (endX - startX > 50) goToSlide(currentSlide - 1);
+  });
   </script>
 </body>
 </html>
